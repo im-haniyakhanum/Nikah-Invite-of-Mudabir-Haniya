@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Nikah Invitation - Haniya & Mudabir</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom, #fff, #ffe6f0);
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* Floral animated background */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: url('https://www.transparenttextures.com/patterns/floral.png');
+      opacity: 0.08;
+      animation: floralFlow 30s linear infinite;
+      z-index: -1;
+    }
+
+    @keyframes floralFlow {
+      0% { background-position: 0 0; }
+      100% { background-position: 400px 400px; }
+    }
+
+    /* Petals animation */
+    .petal {
+      position: fixed;
+      top: -50px;
+      width: 30px;
+      height: 30px;
+      background-image: url('https://i.ibb.co/3Nf7m7h/white-petal.png'); /* Replace with your petal image */
+      background-size: cover;
+      opacity: 0.8;
+      animation: fall linear infinite;
+      z-index: 999;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    /* Opening Card */
+    .opening-card {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #ffe6f0;
+      flex-direction: column;
+      text-align: center;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .royal-button {
+      background: linear-gradient(45deg, #d4af37, #ffd700);
+      border: none;
+      border-radius: 50%;
+      width: 120px;
+      height: 120px;
+      font-size: 16px;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+      background-image: url('https://www.transparenttextures.com/patterns/floral.png');
+      background-size: cover;
+    }
+    .royal-button:hover { transform: scale(1.1); }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Invitation Scroll Section */
+    .invitation {
+      display: none;
+      padding: 50px 20px;
+      text-align: center;
+      animation: slideUp 1.5s ease-in-out;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .names {
+      font-size: 36px;
+      font-family: 'Great Vibes', cursive;
+      background: linear-gradient(45deg, #d4af37, #ffd700, #f5e79e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: bold;
+      margin: 20px 0;
+    }
+
+    .details {
+      font-size: 15px;
+      color: #444;
+      line-height: 1.8;
+      margin-bottom: 30px;
+      text-align: left;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .save-date {
+      display: inline-block;
+      padding: 12px 20px;
+      background: #d47a9c;
+      color: white;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.3s ease;
+    }
+    .save-date:hover { background: #b85a7a; }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Opening Card -->
+  <div class="opening-card" id="openingCard">
+    <h2 style="color:#d47a9c;">Nikah Ceremony Invitation</h2>
+    <button class="royal-button" onclick="openInvitation()">Open</button>
+  </div>
+
+  <!-- Invitation Scroll Section -->
+  <div class="invitation" id="invitation">
+    <div class="details">
+      <strong>In the Name of ALLAH the most Beneficent, the most Merciful</strong><br><br>
+      Mrs. & Mr. Yarab Khan<br>
+      Cordially invite you on the occasion of the Nikah of our daughter<br><br>
+    </div>
+
+    <div class="names">Haniya Khanum with Mudabir Khan</div>
+
+    <div class="details">
+      <strong>Haniya Khanum</strong><br>
+      Paternal Grand D/o Late AZIZ KHAN Saheb<br>
+      Maternal Grand D/o SYED SANA ULLA Sahel<br><br>
+
+      <strong>Mudabir Khan</strong><br>
+      Indian Power Tools, Nandagudi, Hoskole Tatuk<br>
+      S/o Mrs. & Mr. B.R. SHOAIB KHAN<br>
+      Paternal Grand S/o Late B. RAUF KHAN Sahel<br>
+      Maternal Grand S/o Late HYDER KHAN Saheb<br><br>
+
+      <strong>Nikah:</strong><br>
+      Insha Allah On Friday the 12th June 2026<br>
+      (25th Zil Hijja 1447 Hijri), After Namaz-e-Asar<br>
+      at Masjid-e-Mahboob Ilahi, Bylnarsapur<br><br>
+
+      <strong>Dinner:</strong> 7:30 p.m. onwards<br>
+      at Bride's Residence, Bylnarsapur<br><br>
+
+      With best compliments from: Relatives & Friends
+    </div>
+
+    <a href="event.ics" class="save-date" download>Save the Date</a>
+  </div>
+
+  <script>
+    function openInvitation() {
+      document.getElementById('openingCard').style.display = 'none';
+      document.getElementById('invitation').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      createPetals();
+    }
+
+    // Generate falling petals
+    function createPetals() {
+      for (let i = 0; i < 15; i++) {
+        let petal = document.createElement('div');
+        petal.className = 'petal';
+        petal.style.left = Math.random() * window.innerWidth + 'px';
+        petal.style.animationDuration = (5 + Math.random() * 5) + 's';
+        document.body.appendChild(petal);
+
+        // Remove petals after animation
+        petal.addEventListener('animationend', () => {
+          petal.remove();
+        });
+      }
+      // Repeat petals every few seconds
+      setInterval(createPetals, 4000);
+    }
+  </script>
+
+</body>
+</html>
